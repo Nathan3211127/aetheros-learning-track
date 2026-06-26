@@ -1,0 +1,30 @@
+{
+  "schema_version": "aetheros-learning-access-policy.v1",
+  "track": "learning",
+  "production_write_allowed": false,
+  "production_read_mode": "sanitized_snapshot_only",
+  "allowed_sources": [
+    "repo-production/shared-space/feedback_loop.json after sanitization",
+    "approved Delta Matrix records",
+    "explicitly approved study append proposals"
+  ],
+  "forbidden_data": [
+    "raw user identifiers",
+    "unauthorized health data",
+    "employee data",
+    "food data",
+    "emotion data",
+    "biometric data",
+    "unsanitized production logs"
+  ],
+  "promotion_rule": {
+    "learning_note_to_production_contract": "forbidden_without_explicit_human_approval",
+    "required_sequence": [
+      "proposal",
+      "vice_chief_delta_matrix",
+      "chief_constitutional_validation",
+      "explicit_human_approval",
+      "production_contract_write"
+    ]
+  }
+}
